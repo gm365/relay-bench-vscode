@@ -1,0 +1,11 @@
+**
+!dist/extension.cjs
+!dist/webview.js
+!dist/webview.css
+!assets/**
+!icon.png
+!media/tab-*.svg
+!README.md
+!CHANGELOG.md
+!LICENSE
+!package.json

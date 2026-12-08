@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.vsix
+.DS_Store
+# 发布令牌等本机密钥，绝不提交
+.env
+.env.*
+!.env.example

@@ -1,0 +1,8 @@
+<!-- 与 shuita.xyz 顶栏「中转站检测」一致：lucide scan-search 图形 + 中转站品类青（深色 #58cbd8），底为站点深色面 #161615 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="56" fill="#161615"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="#58cbd8" stroke-opacity=".22" stroke-width="2"/>
+  <g transform="translate(40 40) scale(7.333)" fill="none" stroke="#58cbd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/>
+  </g>
+</svg>

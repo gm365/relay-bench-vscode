@@ -1,0 +1,133 @@
+{
+  "name": "relay-bench",
+  "displayName": "AI 中转站检测 - RelayBench（测速 / 降智 / 真伪）",
+  "description": "AI 中转站检测：在 VS Code、Cursor、Windsurf 里直连测试 OpenAI / Claude / Gemini 兼容 API 中转站的首字延迟与 TPS，检查隐藏提示词多扣 Token、偷换模型、Tools 调用、Prompt Cache 与思维签名。API relay benchmark, Key 不出本机。",
+  "version": "0.1.2",
+  "publisher": "gm365",
+  "type": "module",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#161615",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "homepage": "https://shuita.xyz/bench",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gm365/relay-bench-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gm365/relay-bench-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.96.0",
+    "node": ">=22.18"
+  },
+  "categories": [
+    "AI",
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "ai relay",
+    "api relay",
+    "api benchmark",
+    "llm benchmark",
+    "openai relay",
+    "claude proxy",
+    "claude code",
+    "codex",
+    "ttft",
+    "tokens per second",
+    "prompt cache",
+    "中转站",
+    "中转站检测",
+    "api 中转",
+    "降智检测",
+    "模型真伪",
+    "测速"
+  ],
+  "main": "./dist/extension.cjs",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "relaybench.open",
+        "title": "Open Diagnostics",
+        "category": "RelayBench"
+      },
+      {
+        "command": "relaybench.compare",
+        "title": "Compare Two Relays",
+        "category": "RelayBench"
+      },
+      {
+        "command": "relaybench.forgetKeys",
+        "title": "Forget Saved API Keys",
+        "category": "RelayBench"
+      }
+    ],
+    "configuration": {
+      "title": "RelayBench",
+      "properties": {
+        "relaybench.proxy": {
+          "type": "string",
+          "enum": [
+            "system",
+            "direct"
+          ],
+          "enumDescriptions": [
+            "跟随系统代理：VS Code 的 http.proxy 优先，其次 HTTPS_PROXY / HTTP_PROXY，遵守 NO_PROXY 与 http.noProxy",
+            "直连：忽略所有代理设置"
+          ],
+          "default": "system",
+          "description": "请求中转站时使用的网络路径。"
+        },
+        "relaybench.allowInsecureHttp": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "允许对公网地址使用明文 `http://`（Key 会以明文传输）。本机与内网地址不受此限制。"
+        },
+        "relaybench.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "在状态栏显示 RelayBench 入口（点击才打开，不会在后台发请求）。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc -p .",
+    "test": "node --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "sync-engine": "node scripts/sync-engine.mjs",
+    "vscode:prepublish": "npm run build",
+    "package": "npx -y @vscode/vsce@4.1.1 package --no-dependencies -o dist/",
+    "test:integration": "npm run build && bash scripts/vscode-integration.sh",
+    "publish:ovsx": "node scripts/publish-ovsx.mjs"
+  },
+  "dependencies": {
+    "undici": "7.30.2"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/vscode": "1.96.0",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3"
+  }
+}
