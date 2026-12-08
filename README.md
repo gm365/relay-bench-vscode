@@ -34,11 +34,20 @@
 
 ## 安装
 
-- **VS Code**：在扩展面板搜索「AI 中转站检测」或「RelayBench」，也可以从 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gm365.relay-bench) 安装。
-- **Cursor、Windsurf、VSCodium 等**：在扩展面板搜索，或从 [Open VSX](https://open-vsx.org/extension/gm365/relay-bench) 安装。
-- 命令行：`code --install-extension gm365.relay-bench`
+插件正在准备上架 VS Code Marketplace 和 Open VSX，上架后在扩展面板搜索「AI 中转站检测」或「RelayBench」即可安装。
 
-要求 VS Code 1.96 或以上（以及基于同一版本的分支编辑器）。
+现在可以从源码打包后手动安装：
+
+```bash
+git clone https://github.com/gm365/relay-bench-vscode.git
+cd relay-bench-vscode
+npm ci
+npm run package   # 生成 dist/relay-bench-<版本>.vsix
+```
+
+然后在 VS Code / Cursor / Windsurf 的扩展面板点右上角「…」→「从 VSIX 安装」，选中生成的文件。
+
+要求 VS Code 1.96 或以上（以及基于同一版本的分支编辑器）；打包需要 Node.js 22.18 或以上。
 
 ## 使用方法
 

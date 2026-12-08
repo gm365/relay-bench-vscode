@@ -55,7 +55,7 @@ const init: HostMessage = {
     { source: "Claude Code 用户设置", base: "https://claude-relay.example/api", model: "claude-sonnet-5-5", protocol: "messages" },
     { source: "Codex 配置（relay，当前使用）", base: "https://codex-relay.example/v1", model: "gpt-6-astra", protocol: "responses" },
   ],
-  proxy: { mode: "system", display: "http://127.0.0.1:6152", source: "http.proxy", kind: "proxy" },
+  proxy: { mode: "system", display: "http://127.0.0.1:7890", source: "http.proxy", kind: "proxy" },
   baseline: JSON.parse(readFileSync("assets/baseline.json", "utf8")),
   refOtter: { uri: "../assets/reference-otter.svg", model: "gpt-6-astra", at: "2026-12-06" },
   compare: true,

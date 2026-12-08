@@ -22,10 +22,10 @@ test("目标地址校验：协议、内嵌凭据、明文 http 与畸形输入",
 });
 
 test("代理决策：http.proxy 优先、环境变量回落、NO_PROXY、SOCKS 不支持、直连模式", () => {
-  const env = { HTTPS_PROXY: "http://user:secret@127.0.0.1:6152", NO_PROXY: "localhost,.internal.corp" };
+  const env = { HTTPS_PROXY: "http://user:secret@127.0.0.1:7890", NO_PROXY: "localhost,.internal.corp" };
   const fromEnv = resolveProxy({ mode: "system", env }, "https://relay.example");
   assert.equal(fromEnv.kind, "proxy");
-  assert.equal(fromEnv.display, "http://127.0.0.1:6152");
+  assert.equal(fromEnv.display, "http://127.0.0.1:7890");
   assert.ok(!fromEnv.display.includes("secret"));
   assert.equal(fromEnv.source, "HTTPS_PROXY");
 
