@@ -30,7 +30,7 @@ npm run publish:ovsx -- --check   # 只校验令牌对 gm365 有发布权限
 npm run package && npm run publish:ovsx
 ```
 
-上线后地址：<https://open-vsx.org/extension/gm365/relay-bench>。
+已上线（2026-12-08，v0.1.2）：<https://open-vsx.org/extension/gm365/relay-bench>。发布后约 1 分钟才能在 API / 搜索里查到。
 
 ## 版本
 

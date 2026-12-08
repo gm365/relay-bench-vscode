@@ -34,9 +34,10 @@
 
 ## 安装
 
-插件正在准备上架 VS Code Marketplace 和 Open VSX，上架后在扩展面板搜索「AI 中转站检测」或「RelayBench」即可安装。
+- **Cursor、Windsurf、VSCodium 等**：在扩展面板搜索「AI 中转站检测」或「RelayBench」，或从 [Open VSX](https://open-vsx.org/extension/gm365/relay-bench) 安装。
+- **VS Code**：VS Code Marketplace 正在准备上架。在那之前，可以从 [Open VSX](https://open-vsx.org/extension/gm365/relay-bench) 下载 `.vsix`，在扩展面板右上角「…」→「从 VSIX 安装」。
 
-现在可以从源码打包后手动安装：
+也可以从源码打包后手动安装：
 
 ```bash
 git clone https://github.com/gm365/relay-bench-vscode.git
